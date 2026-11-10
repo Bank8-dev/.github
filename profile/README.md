@@ -4,7 +4,7 @@
 
 Bank8 is the finance vertical of the Sentin8 platform - a complete retail banking stack: core ledger, payment orchestration (domestic + cross-border), open banking composed from the OpenFin8 vertical, prudential risk measurement, and AML/CTF compliance. All built as six independent Rust services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
 
-**Extensibility is architectural:** custom product logic (fees, tiered interest, velocity limits, sweeps) compiles to WASM and runs in **Sentin8:Func**, the platform's isolated edge-function service - invoked around the ledger's atomic commit through typed hooks, never inside the transaction loop. Products launch and change as data operations (upload → validate → simulate → activate) with **zero core restarts**; a buggy hook is contained in its sandbox while the posting transaction stays intact.
+**Extensibility is architectural:** custom product logic (fees, tiered interest, velocity limits, sweeps) compiles to WASM and runs in **Sentin8:Func**, the platform's isolated edge-function service - invoked around the ledger's atomic commit through typed hooks, never inside the transaction loop. There is no fixed product catalog: **any financial product - retail checking, savings, credit cards, mortgages, commercial lending, BNPL, wallets, or tokenized asset balances nobody has built yet - is created as data** (a free-form type + parameters + validation modules) on the same unified ledger, while behavior beyond the built-in module library is authored as WASM hooks. Products launch and change as data operations (upload → validate → simulate → activate) with **zero core restarts**; a buggy hook is contained in its sandbox while the posting transaction stays intact.
 
 ## Infrastructure independence
 
@@ -43,7 +43,7 @@ match your operational needs.
 
 | Service | Domain | What it does | Tables | Endpoints |
 |---|---|---|---|---|
-| **Bank8:Ledger** | Core Banking | Double-entry ledger with 13 configurable product types, accounts, products, postings, balances (3-D), statements, checksum-chained audit trail | 44 domain tables + outbox + audit journal | 91 endpoints |
+| **Bank8:Ledger** | Core Banking | Double-entry ledger with an open product factory - any financial product creatable as data (free-form type + parameters + modules, no fixed catalog) - plus accounts, products, postings, balances (3-D), statements, checksum-chained audit trail | 44 domain tables + outbox + audit journal | 91 endpoints |
 | **Bank8:Payments** | Payment Orchestration | ISO 20022 scheme flows (B8 on-us, SEPA, TIPS, SWIFT AGI), card issuing/lifecycle/3DS, mandates, payees, routing rules, recurring payments, sandbox simulators | 55 domain tables + outbox + audit journal | 90 endpoints |
 | **Bank8:Risk** | Prudential Risk | Exposure measurement from posting/payment events, Basel capital, LCR/NSFR liquidity, IFRS 9 ECL staging, limit monitoring with breach events, stress scenarios | Event-driven (consumes ledger/payments events) | Embedded worker |
 | **Bank8:Reporting** | Regulatory Reporting | Jurisdiction registry, filing calendar, return generation (XBRL/CSV), submission/amendment lifecycle, AML/CTF filing executor (STR/SAR/CTR/EFTR/LCTR) | Event-driven (consumes risk/compliance events) | Embedded worker |
