@@ -2,7 +2,7 @@
 
 **Secure Post-Quantum-Safe Core Banking & ISO 20022 Payments That Heals and Scales Itself - with Products Extended as Code via WASM Edge Functions.**
 
-**Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation across OpenID Connect, FAPI 1.0/2.0, CIBA, OpenID4VP and OpenID4VCI (HAIP).
+**Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation.
 
 Bank8 is the finance vertical of the Sentin8 platform - a complete retail banking stack: core ledger, payment orchestration (domestic + cross-border), open banking composed from the OpenFin8 vertical, prudential risk measurement, and AML/CTF compliance. All built as six independent Rust services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
 
