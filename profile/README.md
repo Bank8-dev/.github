@@ -2,6 +2,8 @@
 
 **Secure Post-Quantum-Safe Core Banking & ISO 20022 Payments That Heals and Scales Itself - with Products Extended as Code via WASM Edge Functions.**
 
+**Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation across OpenID Connect, FAPI 1.0/2.0, CIBA, OpenID4VP and OpenID4VCI (HAIP).
+
 Bank8 is the finance vertical of the Sentin8 platform - a complete retail banking stack: core ledger, payment orchestration (domestic + cross-border), open banking composed from the OpenFin8 vertical, prudential risk measurement, and AML/CTF compliance. All built as six independent Rust services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
 
 **Extensibility is architectural:** custom product logic (fees, tiered interest, velocity limits, sweeps) compiles to WASM and runs in **Sentin8:Func**, the platform's isolated edge-function service - invoked around the ledger's atomic commit through typed hooks, never inside the transaction loop. There is no fixed product catalog: **any financial product - retail checking, savings, credit cards, mortgages, commercial lending, BNPL, wallets, or tokenized asset balances nobody has built yet - is created as data** (a free-form type + parameters + validation modules) on the same unified ledger, while behavior beyond the built-in module library is authored as WASM hooks. Products launch and change as data operations (upload → validate → simulate → activate) with **zero core restarts**; a buggy hook is contained in its sandbox while the posting transaction stays intact.
