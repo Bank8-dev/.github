@@ -124,7 +124,7 @@ Bank8 depends on these Sentin8 platform services for cross-cutting concerns:
 - **Idempotent by construction** - every payment/posting is idempotent; retries can never double-post
 - **Terminal states are final** - completed/cancelled/revoked states never regress
 - **No consent, no data** - external data access exists only under explicit, revocable customer consent with field-level minimization
-- **Extension code never touches the commit** - product logic runs as sandboxed WASM (fuel + memory + deadline, WASI rejected) on the platform side; even a hook-initiated posting re-enters the same validation pipeline
+- **Edge-function code never touches the commit** - product logic runs as sandboxed WASM (fuel + memory + deadline, WASI rejected) on the platform side; even a hook-initiated posting re-enters the same validation pipeline
 
 ---
 
