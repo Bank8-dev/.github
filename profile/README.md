@@ -84,7 +84,7 @@ standalone.
 |---|---|
 | `bank8-ebank` | Retail customer banking app |
 | `bank8-eteller` | Branch teller terminal |
-| `bank8-admin` | Vertical admin console (RFW) |
+| `bank8-admin` | Vertical admin console (SDUI) |
 
 The recipient app moved with the open-finance vertical: the former
 `bank8-efintech` is now **eOpenCA**
