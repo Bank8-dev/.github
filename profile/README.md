@@ -4,7 +4,7 @@
 
 **Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation.
 
-Bank8 is the finance vertical of the Sentin8 platform - a complete retail banking stack: core ledger, payment orchestration (domestic + cross-border), open banking composed from the OpenFin8 vertical, prudential risk measurement, and AML/CTF compliance. All built as six independent Rust services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
+Bank8 is the finance vertical of the Sentin8 platform - a complete retail banking stack: core ledger, payment orchestration (domestic + cross-border), open banking composed from the OpenFin8 vertical, prudential risk measurement, and AML/CTF compliance. All built as independent services composed on top of the Sentin8 platform for identity, events, workflows, scheduling, and storage.
 
 **Extensibility is architectural:** custom product logic (fees, tiered interest, velocity limits, sweeps) compiles to WASM and runs in **Sentin8:Func**, the platform's isolated edge-function service - invoked around the ledger's atomic commit through typed hooks, never inside the transaction loop. There is no fixed product catalog: **any financial product - retail checking, savings, credit cards, mortgages, commercial lending, BNPL, wallets, or tokenized asset balances nobody has built yet - is created as data** (a free-form type + parameters + validation modules) on the same unified ledger, while behavior beyond the built-in module library is authored as WASM hooks. Products launch and change as data operations (upload → validate → simulate → activate) with **zero core restarts**; a buggy hook is contained in its sandbox while the posting transaction stays intact.
 
@@ -43,13 +43,16 @@ match your operational needs.
 
 ## Services
 
-| Service | Domain | What it does | Tables | Endpoints |
+| Service | Domain | What it does | Data | Surface |
 |---|---|---|---|---|
-| **Bank8:Ledger** | Core Banking | Double-entry ledger with an open product factory - any financial product creatable as data (free-form type + parameters + modules, no fixed catalog) - plus accounts, products, postings, balances (3-D), statements, checksum-chained audit trail | 44 domain tables + outbox + audit journal | 91 endpoints |
-| **Bank8:Payments** | Payment Orchestration | ISO 20022 scheme flows (B8 on-us, SEPA, TIPS, SWIFT AGI), card issuing/lifecycle/3DS, mandates, payees, routing rules, recurring payments, sandbox simulators | 55 domain tables + outbox + audit journal | 90 endpoints |
+| **Bank8:Ledger** | Core Banking | Double-entry ledger with an open product factory - any financial product creatable as data (free-form type and parameters and modules, no fixed catalog) - plus accounts, products, postings, balances, statements, and a checksum-chained audit trail | Own schema, outbox, and audit journal | Full ledger REST API |
+| **Bank8:Payments** | Payment Orchestration | ISO 20022 scheme flows (B8 on-us, SEPA, TIPS, SWIFT AGI), card issuing/lifecycle/3DS, mandates, payees, routing rules, recurring payments, sandbox simulators | Own schema, outbox, and audit journal | Full payments REST API |
 | **Bank8:Risk** | Prudential Risk | Exposure measurement from posting/payment events, Basel capital, LCR/NSFR liquidity, IFRS 9 ECL staging, limit monitoring with breach events, stress scenarios | Event-driven (consumes ledger/payments events) | Embedded worker |
 | **Bank8:Reporting** | Regulatory Reporting | Jurisdiction registry, filing calendar, return generation (XBRL/CSV), submission/amendment lifecycle, AML/CTF filing executor (STR/SAR/CTR/EFTR/LCTR) | Event-driven (consumes risk/compliance events) | Embedded worker |
 | **Bank8:Compliance** | AML/CTF | KYC/CDD, beneficial ownership, PEP/sanctions screening, transaction monitoring, alert/case lifecycle - detection only, filing via Reporting | Event-driven (consumes ledger/payments events) | Embedded worker |
+| **Bank8:Accounting** | Book of Account | Governed chart of accounts, declarative product to GL activity mapping, a replayable double-entry journal projected from committed ledger postings, trial balance and financial statements, period close, multi-currency revaluation - derived only, posts nothing | Own schema, outbox, and audit journal | Chart, journal, and statements API |
+| **Bank8:Lending** | Loan Products | Loan products with versioned simulatable amortization templates, origination, disbursement, repayment with rule-driven allocation, daily accrual, delinquency and collections, restructure, and write-off - every money movement posted through Ledger | Own schema, outbox, and audit journal | Product and servicing API |
+| **Bank8:Branch** | Branch & Cash | Office hierarchy, staff and tellers with limits, cashier sessions with server-generated shift summaries and recorded variance, cash allocation and settlement, vault position, denominational counts, and cash in transit - every cash movement posted through Ledger | Own schema, outbox, and audit journal | Branch operations API |
 
 ## Open Banking / Open Finance
 
@@ -94,7 +97,7 @@ The recipient app moved with the open-finance vertical: the former
 
 | Path | Purpose |
 |---|---|
-| `sdk/rust/bank8` | Unified Rust SDK facade - typed clients + contracts (`bank8::ledger`, `bank8::payments`, etc.) |
+| `sdk/rust/bank8` | Unified SDK facade - typed clients and contracts (`bank8::ledger`, `bank8::payments`, etc.) |
 | `crates/ledger/contracts` | Wire DTOs for ledger domain |
 | `crates/payments/contracts` | Wire DTOs for payments domain |
 | `openfin8-core` ([OpenFin8](https://github.com/OpenFin8/openfin8-core)) | The open-finance kernel library - traits + shared implementation (the OpenFin8 vertical) |
