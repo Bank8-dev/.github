@@ -1,6 +1,6 @@
 # Bank8 - Finance Vertical
 
-**Secure Post-Quantum-Safe Core Banking & ISO 20022 Payments That Heals and Scales Itself - with Products Extended as Code via WASM Edge Functions.**
+**Autonomous, Quantum-Safe, Ultra-Low-Latency Core Banking** - with products extended as code via WASM edge functions.
 
 **Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation.
 
